@@ -1,0 +1,14 @@
+<div class="random">
+  <p>Maksymalna wartość: {{ max }}</p>
+
+  <button (click)="generate()">Wylosuj liczbę</button>
+
+  <p *ngIf="current !== 0">
+    Wylosowana liczba: <strong>{{ current }}</strong>
+  </p>
+
+  <p *ngIf="current !== 0"
+     [style.color]="isLow() ? 'green' : 'red'">
+    {{ comment }}
+  </p>
+</div>
