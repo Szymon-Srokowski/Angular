@@ -23,8 +23,13 @@ export class AddPersonComponent {
   ) {}
 
   save(): void {
-    this.personService.add(this.person);
-
-    this.router.navigate(['/']);
+    this.personService.add(this.person).subscribe({
+      next: () => {
+        this.router.navigate(['/']);
+      },
+      error: (err) => {
+        console.error('Błąd zapisu osoby', err);
+      },
+    });
   }
 }

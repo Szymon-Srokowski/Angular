@@ -13,7 +13,8 @@ import { PersonService } from '../../services/person.service';
 })
 export class DetailsComponent implements OnInit {
   person?: Person;
-  index?: number;
+  id?: number;
+  error = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -23,12 +24,23 @@ export class DetailsComponent implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
       const idParam = params.get('id');
-      const idx = idParam ? Number(idParam) : NaN;
+      const id = idParam ? Number(idParam) : NaN;
 
-      if (!isNaN(idx)) {
-        this.index = idx;
-        this.person = this.personService.getByIndex(idx);
+      if (isNaN(id)) {
+        this.error = true;
+        return;
       }
+
+      this.id = id;
+      this.personService.getById(id).subscribe({
+        next: (p) => {
+          this.person = p;
+          this.error = false;
+        },
+        error: () => {
+          this.error = true;
+        },
+      });
     });
   }
 }

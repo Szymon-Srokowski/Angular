@@ -1,48 +1,38 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Person } from '../models/person';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PersonService {
-  private storageKey = 'persons';
+  private apiUrl = 'http://localhost:8080/api/persons';
 
-  private loadPersons(): Person[] {
-    const data = localStorage.getItem(this.storageKey);
-    if (!data) {
-      return [];
-    }
-    try {
-      return JSON.parse(data) as Person[];
-    } catch (e) {
-      console.error('Błąd parsowania danych z localStorage', e);
-      return [];
-    }
+  constructor(private http: HttpClient) {}
+
+  // GET /api/persons
+  getAll(): Observable<Person[]> {
+    return this.http.get<Person[]>(this.apiUrl);
   }
 
-  private savePersons(persons: Person[]): void {
-    localStorage.setItem(this.storageKey, JSON.stringify(persons));
+  // GET /api/persons/{id}
+  getById(id: number): Observable<Person> {
+    return this.http.get<Person>(`${this.apiUrl}/${id}`);
   }
 
-  getAll(): Person[] {
-    return this.loadPersons();
+  // POST /api/persons
+  add(person: Person): Observable<Person> {
+    return this.http.post<Person>(this.apiUrl, person);
   }
 
-  getByIndex(index: number): Person | undefined {
-    const persons = this.loadPersons();
-    return persons[index];
+  // PUT /api/persons/{id}
+  update(id: number, person: Person): Observable<Person> {
+    return this.http.put<Person>(`${this.apiUrl}/${id}`, person);
   }
 
-  add(person: Person): void {
-    const persons = this.loadPersons();
-    persons.push(person);
-    this.savePersons(persons);
-  }
-
-  delete(index: number): void {
-    const persons = this.loadPersons();
-    if (index < 0 || index >= persons.length) return;
-    persons.splice(index, 1);
-    this.savePersons(persons);
+  // DELETE /api/persons/{id}
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

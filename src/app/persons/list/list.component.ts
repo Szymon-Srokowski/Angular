@@ -21,11 +21,23 @@ export class ListComponent implements OnInit {
   }
 
   loadData(): void {
-    this.persons = this.personService.getAll();
+    this.personService.getAll().subscribe({
+      next: (data) => {
+        this.persons = data;
+      },
+      error: (err) => {
+        console.error('Błąd pobierania osób', err);
+      },
+    });
   }
 
-  delete(index: number): void {
-    this.personService.delete(index);
-    this.loadData(); 
+  delete(person: Person): void {
+    if (!person.id) {
+      return;
+    }
+    this.personService.delete(person.id).subscribe({
+      next: () => this.loadData(),
+      error: (err) => console.error('Błąd usuwania osoby', err),
+    });
   }
 }

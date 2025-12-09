@@ -3,16 +3,16 @@
 <button [routerLink]="['/add']">Dodaj nową osobę</button>
 
 <ul>
-  @for (person of persons; track $index; let i = $index) {
+  @for (person of persons; track person.id) {
     <li>
       {{ person.firstName }} {{ person.familyName }} ({{ person.age }} lat)
-      - {{ person.address?.city }}, {{ person.address?.street }},
+      – {{ person.address?.city }}, {{ person.address?.street }},
       {{ person.address?.postCode }}
 
       |
-      <a [routerLink]="['/details', i]">Szczegóły</a>
+      <a [routerLink]="['/details', person.id]">Szczegóły</a>
       |
-      <button type="button" (click)="delete(i)">Usuń</button>
+      <button type="button" (click)="delete(person)">Usuń</button>
     </li>
   }
 </ul>
