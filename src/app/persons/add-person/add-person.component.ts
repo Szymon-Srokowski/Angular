@@ -5,10 +5,21 @@ import { Router, RouterModule } from '@angular/router';
 import { Person } from '../../models/person';
 import { PersonService } from '../../services/person.service';
 
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
   selector: 'app-add-person',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+  ],
   templateUrl: './add-person.component.html',
   styleUrl: './add-person.component.css',
 })
@@ -24,12 +35,8 @@ export class AddPersonComponent {
 
   save(): void {
     this.personService.add(this.person).subscribe({
-      next: () => {
-        this.router.navigate(['/']);
-      },
-      error: (err) => {
-        console.error('Błąd zapisu osoby', err);
-      },
+      next: () => this.router.navigate(['/']),
+      error: (err) => console.error('Błąd zapisu osoby', err),
     });
   }
 }

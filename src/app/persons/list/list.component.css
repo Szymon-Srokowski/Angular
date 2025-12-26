@@ -1,0 +1,84 @@
+/* NAGŁÓWEK "Lista osób" */
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+/* PRZYCISK "DODAJ NOWĄ OSOBĘ" */
+
+.add-button {
+  margin-bottom: 24px;
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-weight: 600;
+  box-shadow: 0 5px 16px rgba(25, 118, 210, 0.45);
+}
+
+/* KARTA Z LISTĄ / PUSTĄ INFORMACJĄ */
+
+.empty-card,
+.list-card {
+  border-radius: 22px;
+  background: #f8f9ff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  padding: 16px 0;              
+  overflow: visible;            
+}
+
+
+
+.empty-card {
+  padding: 26px;
+  text-align: center;
+  font-style: italic;
+  font-size: 15px;
+  color: #555;
+}
+
+
+
+mat-list-item {
+  padding: 12px 24px;
+  min-height: 80px;            
+  align-items: center;       
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+mat-list-item:last-child {
+  border-bottom: none;
+}
+
+
+
+mat-list-item div[mat-line]:first-child {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+
+
+mat-list-item div[mat-line]:last-child {
+  font-size: 13px;
+  color: #555;
+}
+
+
+
+.person-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.person-actions button[mat-stroked-button] {
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-weight: 600;
+}
+
+
+.person-actions button[mat-stroked-button]:hover {
+  transform: translateY(-1px);
+}

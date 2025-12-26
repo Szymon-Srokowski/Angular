@@ -1,22 +1,49 @@
 <h2>Lista osób</h2>
 
-<button [routerLink]="['/add']">Dodaj nową osobę</button>
+<button
+  mat-raised-button
+  color="primary"
+  [routerLink]="['/add']"
+  class="add-button"
+>
+  <mat-icon>person_add</mat-icon>
+  Dodaj nową osobę
+</button>
 
-<ul>
-  @for (person of persons; track person.id) {
-    <li>
-      {{ person.firstName }} {{ person.familyName }} ({{ person.age }} lat)
-      – {{ person.address?.city }}, {{ person.address?.street }},
-      {{ person.address?.postCode }}
-
-      |
-      <a [routerLink]="['/details', person.id]">Szczegóły</a>
-      |
-      <button type="button" (click)="delete(person)">Usuń</button>
-    </li>
-  }
-</ul>
-
-<div *ngIf="persons.length === 0">
+<mat-card *ngIf="persons.length === 0" class="empty-card">
   Brak zapisanych osób.
-</div>
+</mat-card>
+
+<mat-card *ngIf="persons.length > 0" class="list-card">
+  <mat-list>
+    <mat-list-item *ngFor="let person of persons">
+      <div mat-line>
+        {{ person.firstName }} {{ person.familyName }} ({{ person.age }} lat)
+      </div>
+      <div mat-line>
+        {{ person.address?.city }}, {{ person.address?.street }},
+        {{ person.address?.postCode }}
+      </div>
+
+      <span class="person-actions">
+        <button
+          mat-stroked-button
+          color="primary"
+          [routerLink]="['/details', person.id]"
+        >
+          <mat-icon>info</mat-icon>
+          Szczegóły
+        </button>
+
+        <button
+          mat-stroked-button
+          color="warn"
+          (click)="delete(person)"
+        >
+          <mat-icon>delete</mat-icon>
+          Usuń
+        </button>
+      </span>
+    </mat-list-item>
+  </mat-list>
+</mat-card>
